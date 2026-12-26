@@ -1,0 +1,5 @@
+# runtime state, never source
+server/data/
+test/.tmp-data/
+node_modules/
+*.log

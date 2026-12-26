@@ -1,0 +1,13 @@
+{
+  "name": "hike-pebble-3-server",
+  "version": "3.1.0",
+  "private": true,
+  "description": "Zero-dependency GPX backend for Hike Pebble 3",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

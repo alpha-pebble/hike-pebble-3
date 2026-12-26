@@ -1,0 +1,27 @@
+{
+  "name": "hike-pebble-3",
+  "version": "3.1.0",
+  "private": true,
+  "keywords": ["pebble-app"],
+  "author": "alpha-pebble",
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Hike Pebble 3",
+    "uuid": "af18a38f-1690-48a4-9845-21e958fa70a6",
+    "sdkVersion": "3",
+    "targetPlatforms": ["emery"],
+    "enableMultiJS": true,
+    "watchapp": { "watchface": false },
+    "resources": {
+      "media": [
+        { "type": "bitmap", "name": "MENU_ICON", "file": "images/menu_icon.png", "menuIcon": true }
+      ]
+    },
+    "messageKeys": [
+      "CMD", "DIST_M", "GAIN_M", "ELEV_M", "ACC_M", "FIX", "BASE_DIST", "BASE_GAIN",
+      "SET_DEADBAND", "UPLOAD_STATUS", "SUNSET_MIN", "SPEED_CMS", "BACK_M", "BACK_BRG",
+      "GRADE_PCT", "ELEV_PROF", "PROF_WIN", "PAUSE_D_M", "SPACE_ID", "QR_BITS", "CKPT_MIN"
+    ],
+    "capabilities": ["location", "health", "configurable"]
+  }
+}

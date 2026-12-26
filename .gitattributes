@@ -1,0 +1,5 @@
+# The server and the deploy scripts run on Linux: keep LF everywhere, in the repo and in the
+# working tree. A shell script checked out with CRLF fails with "bad interpreter: ...^M".
+* text=auto eol=lf
+*.gpx text eol=lf
+*.sh  text eol=lf
