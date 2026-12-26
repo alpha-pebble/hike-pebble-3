@@ -51,7 +51,6 @@ First public release.
 | Icon 80x80, if asked for | `icon_80.png` |
 | Large icon 144x144 | `icon_large_144.png` |
 | Banner 720x320 | `banner_720x320.png` |
-| Screenshots 200x228, up to 5 | taken on the watch |
+| Screenshots 200x228, up to 5 | `screen_ready.png`, `screen_hike.png`, `screen_settings.png`, `screen_waiting.png` |
 
-Screenshots: the start screen (READY), a hike in progress, the summary, the settings menu.
-**Not the My link screen**: its QR code and address open your own list to everyone.
+When taking new ones, skip the **My link** screen: its QR code and address open your own list to everyone.

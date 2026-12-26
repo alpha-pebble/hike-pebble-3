@@ -10,6 +10,13 @@ Tested with an iPhone. Android should work and has not been tried.
 
 ## On the watch
 
+<p>
+<img src="store/screen_waiting.png" width="24%" alt="Start screen, waiting for GPS">
+<img src="store/screen_ready.png" width="24%" alt="Start screen, ready">
+<img src="store/screen_hike.png" width="24%" alt="A hike in progress">
+<img src="store/screen_settings.png" width="24%" alt="Settings">
+</p>
+
 | | |
 |---|---|
 | **Select** | start, pause, resume |
@@ -39,7 +46,7 @@ src/c/main.c          the watchapp
 src/pkjs/index.js     the phone side
 server/               the backend: server.js and qr.js, no dependencies, no database
 deploy/               a setup script for a small Linux box
-store/                icons, their generator, the appstore text
+store/                icons, their generator, screenshots, the appstore text
 test/                 node test/run.js
 ```
 
@@ -124,18 +131,14 @@ while the app is open, and each time you open it, until your server has it.
 
 ## Elevation
 
-Measured, not assumed. Two real tracks were compared point-by-point against the USGS `ned10m`
-terrain model: iPhone altitude came out at **sd ≈ 2.4 m** — barometer-class, because iOS fuses
-the phone's barometer into `CLLocation.altitude`. GPS-only vertical error would be 10-20 m.
+The altitude comes from the phone. An iPhone fuses its own barometer into it, so it is far
+steadier than GPS alone: about 2.4 m of noise instead of 10-20 m. Summed as it is, even that much
+noise turns into climb that never happened, so it is filtered first: **median of 5, EMA, 3 m
+deadband**. Only fixes with a sane position are used, and climb is counted only after 10 m of
+real movement.
 
-So the old 2.7x over-report of gain was never a sensor problem: a 3 m deadband applied to 2.4 m
-of noise *rectifies* that noise into permanent climb. The fix is signal processing —
-**median-5 → EMA → 3 m deadband**, fed only by positionally sane fixes and accumulated only
-after 10 m of real movement. On flat ground false gain dropped about 9x while a real 600 m climb
-is preserved to within 1.2 %.
-
-The map page can also re-derive elevation from a DEM (`⛰ DEM correct`) and draw raw against
-corrected, which is how you check the above for yourself.
+The map page can also re-derive elevation from a terrain model (`⛰ DEM correct`) and draw raw
+against corrected, so you can check the numbers on your own hikes.
 
 ## Platform constraints worth knowing before you change anything
 
@@ -145,7 +148,7 @@ corrected, which is how you check the above for yourself.
   read. Any gate written against those fields is dead code that silently always passes. Vertical
   quality has to come from robust statistics instead.
 - **`maximumAge: 0` is ignored.** The first fix after `watchPosition` starts is a cached
-  last-known location, field-observed at 21 km and hours stale. Nothing may be anchored or logged
+  last-known location that can be many kilometres away and hours old. Nothing may be anchored or logged
   until fixes prove themselves fresh, and with no timestamps that means consistency between
   fixes plus arrival time.
 - **watchPosition is change-triggered.** A stationary phone gets no callbacks at all, so warm-up
