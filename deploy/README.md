@@ -14,6 +14,31 @@ with automatic HTTPS and adds your host to its config without touching the rest.
 `/root/hike/hike.env`, written once and never overwritten: edit it and `systemctl restart hike`.
 All variables are listed in the main [README](../README.md).
 
+## A public instance and its admin page
+
+Skip this if the server is only for you: with `SINGLE_USER=1` there is nothing to administer, and
+without `ADMIN_TOKEN` the page `/admin` does not exist (404).
+
+To let other people upload, remove `SINGLE_USER` and make up an admin token. On the server:
+
+```bash
+cd /root/hike
+sed -i '/^SINGLE_USER=/d' hike.env
+echo "ADMIN_TOKEN=$(openssl rand -hex 24)" >> hike.env
+systemctl restart hike
+grep ADMIN_TOKEN hike.env
+```
+
+The last line shows the token. Open `https://YOUR-HOST/admin?t=THE-TOKEN` once: the browser gets a
+cookie for 30 days, and after that plain `/admin` works. Your own phone is a guest like any other
+until you press *make friend* next to its space; friends have no quota and nothing expires.
+
+- **Do this before the first hike.** Hikes uploaded in single-user mode become guest hikes, so
+  those older than 7 days are deleted at once. Download the GPX files first.
+- The token opens everybody's list. Keep it in `hike.env`, which only root can read, and never in
+  the sources or in a commit.
+- To change it, edit the line in `hike.env` and `systemctl restart hike`. Old cookies stop working.
+
 ## Code-only update
 
 ```bash

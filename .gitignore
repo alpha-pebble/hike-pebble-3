@@ -4,3 +4,4 @@ test/.tmp-data/
 node_modules/
 *.log
 *.stackdump
+hike.env

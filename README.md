@@ -90,7 +90,8 @@ stop strangers from uploading, set `UPLOAD_TOKEN` on the server and the same val
 | `TTL_HOURS` | expiry; `0` (default) keeps hikes forever |
 | `TILE_URL`, `TILE_ATTRIB` | another map; OpenStreetMap by default |
 | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` | a Strava button (single user only) |
-| `ADMIN_TOKEN`, `OWNER_SPACE`, `SRC_URL` | for a public instance, below |
+| `ADMIN_TOKEN` | a password you make up; turns on `/admin`. Only for a public instance, [how to set it](deploy/README.md#a-public-instance-and-its-admin-page) |
+| `OWNER_SPACE`, `SRC_URL` | for a public instance: the space that is yours, and a link to the sources on the front page |
 
 Maps come from OpenStreetMap's own servers, which are run by volunteers. A handful of hikes is
 fine under their [tile policy](https://operations.osmfoundation.org/policies/tiles/); for a crowd,
@@ -102,7 +103,8 @@ Without `SINGLE_USER` the same server takes hikes from anyone. The first upload 
 10-character **space**, the phone keeps it, and `/u/<space>` is that person's list. There are no
 accounts: the space in the address *is* the credential. A single hike lives at `/t/<id>`, so
 sharing one shows neither the rest of the list nor the buttons to rename or delete it. Guests get
-7 days, 20 hikes, 10 MB; `/admin` (needs `ADMIN_TOKEN`) can promote, block or drop a space.
+7 days, 20 hikes, 10 MB; `/admin` can promote, block or drop a space. How to switch it on:
+[deploy/README.md](deploy/README.md#a-public-instance-and-its-admin-page).
 
 ## Build the watchapp
 
