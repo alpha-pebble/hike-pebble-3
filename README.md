@@ -4,7 +4,7 @@ A GPS hike tracker for the **Pebble Time 2** and the phone in your pocket. Three
 the watch: **elevation gain**, distance, walking time. Two corners you choose yourself. At the
 end, a GPX on a server you run yourself.
 
-![Hike Pebble 3](store/banner_720x320.png)
+![Hike Pebble 3](store/title_720x320.png)
 
 Tested with an iPhone. Android should work and has not been tried.
 

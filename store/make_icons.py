@@ -1,5 +1,6 @@
 """The store pictures, from one drawing: the ridge on the watch's start screen, with a trail
-going up it. The launcher icon is separate, resources/images/menu_icon.png.
+going up it. The launcher icon is separate, resources/images/menu_icon.png,
+and so is the store banner, a capture of the map page.
 Run: python store/make_icons.py"""
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -45,4 +46,4 @@ def banner(w=720, h=320, ss=3):
 if __name__ == '__main__':
     put = lambda im, *p: im.save(os.path.join(HERE, *p), optimize=True)
     for n, name in ((48, 'icon_small_48'), (80, 'icon_80'), (144, 'icon_large_144'), (512, 'icon_master_512')): put(tile(n), name + '.png')
-    put(banner(), 'banner_720x320.png')
+    put(banner(), 'title_720x320.png')

@@ -50,10 +50,11 @@ First public release.
 | Small icon 48x48 | `icon_small_48.png` |
 | Icon 80x80, if asked for | `icon_80.png` |
 | Large icon 144x144 | `icon_large_144.png` |
-| Banner 720x320 | `banner_720x320.png` |
+| Banner 720x320 | `banner_720x320.png`, the map page with a made-up hike in Grand Teton |
 | Screenshots 200x228, up to 5 | `screen_ready.png`, `screen_hike.png`, `screen_settings.png`, `screen_waiting.png` |
 
-The store has no place for `web_map.png` (the map page, used in the README): the description is
-plain text and screenshots must be watch captures. Never replace it with a real hike.
+`web_map.png` and `title_720x320.png` are for the README. The description is plain text and
+screenshots must be watch captures, so the banner is the only place for the map page. Never show
+a real hike in either picture.
 
 When taking new ones, skip the **My link** screen: its QR code and address open your own list to everyone.
