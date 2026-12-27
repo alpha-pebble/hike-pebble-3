@@ -29,6 +29,13 @@ elevation profile. It suggests a pause when you stand still, a resume when you w
 finishing when you are back where you started. If the watch or the phone restarts in the middle
 of a hike, the hike goes on.
 
+## On your server
+
+![The map page of one hike](store/web_map.png)
+
+Every hike gets a page with the track and the elevation profile coloured by grade, your markers,
+and the GPX to download. The hike in the picture is made up: Jordan Pond in Acadia National Park.
+
 ## How it is put together
 
 The Pebble Time 2 has no GPS and no barometer, so the phone does that part:

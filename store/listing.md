@@ -53,4 +53,7 @@ First public release.
 | Banner 720x320 | `banner_720x320.png` |
 | Screenshots 200x228, up to 5 | `screen_ready.png`, `screen_hike.png`, `screen_settings.png`, `screen_waiting.png` |
 
+The store has no place for `web_map.png` (the map page, used in the README): the description is
+plain text and screenshots must be watch captures. Never replace it with a real hike.
+
 When taking new ones, skip the **My link** screen: its QR code and address open your own list to everyone.
